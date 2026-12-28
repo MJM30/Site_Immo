@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0D131A;
+  --color-slate-deep: #141C24;
+  --color-anthracite: #1E262F;
+  --color-steel-blue: #233344;
+  --color-ivory: #F7F5F0;
+  --color-sand: #EFEAE0;
+  --color-sand-dark: #E2D9C9;
+  --color-bronze: #B59469;
+  --color-bronze-dark: #96774E;
+  --color-taupe: #6B655D;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-slate-deep);
+    scroll-padding-top: 84px;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle architectural grid overlay helper */
+.bg-noise-subtle {
+  background-image: radial-gradient(rgba(181, 148, 105, 0.08) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Respect prefers-reduced-motion globally for CSS animations & smooth scroll */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Thin architectural scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F5F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #CFC5B4;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B59469;
+}
